@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLM Q&A System</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Smooth fade-in animation */
+        .fade-in {
+            animation: fadeIn 0.7s ease-in-out forwards;
+            opacity: 0;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 to-blue-100 min-h-screen flex items-center justify-center p-6">
+
+    <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-3xl fade-in">
+        <h1 class="text-4xl font-bold mb-6 text-center text-blue-700">🔍 LLM Q&A System</h1>
+
+        <form method="POST" class="space-y-4">
+            <label class="block text-lg font-semibold text-gray-700">Enter your question</label>
+            <textarea
+                name="question"
+                rows="4"
+                placeholder="Ask any question here..."
+                class="w-full rounded-xl border border-gray-300 p-4 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm"
+            >{{ question or "" }}</textarea>
+
+            <button
+                type="submit"
+                class="w-full bg-blue-600 text-white py-3 rounded-xl text-lg font-semibold hover:bg-blue-700 transition shadow-md"
+            >
+                Ask Question
+            </button>
+        </form>
+
+        {% if processed %}
+        <div class="mt-10 space-y-6">
+
+            <div>
+                <h2 class="text-xl font-bold text-gray-800">📝 Processed Question</h2>
+                <p class="bg-gray-100 p-4 rounded-lg mt-2 text-gray-700 shadow-inner">
+                    {{ processed }}
+                </p>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold text-gray-800">⚙️ LLM Raw Response</h2>
+                <p class="bg-gray-100 p-4 rounded-lg mt-2 text-gray-700 shadow-inner">
+                    {{ llm_raw }}
+                </p>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold text-gray-800">💡 Final Answer</h2>
+                <p class="bg-green-50 p-4 rounded-lg mt-2 text-gray-800 border border-green-200 shadow">
+                    {{ answer }}
+                </p>
+            </div>
+
+        </div>
+        {% endif %}
+
+        <p class="text-center text-sm text-gray-500 mt-8">
+            Set your <strong>OPENAI_API_KEY</strong> before running.
+        </p>
+    </div>
+
+</body>
+</html>
