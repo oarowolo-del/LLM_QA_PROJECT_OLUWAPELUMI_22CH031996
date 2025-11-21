@@ -1,4 +1,3 @@
-Name: Marvellous Onohwakpor
-Matric number: 23CG034137
-Live URL of hosted application: <https://llm-qa-project-marvellous-23cg034137.onrender.com>
-GitHub repository link: <https://github.com/Mharvee/LLM_QA_Project_MARVELLOUS_23CG034137>
+Name: Arowolo Oluwapelumi Fisayo
+Matric number: 22CH031996
+GitHub repository link: https://github.com/oarowolo-del/LLM_QA_PROJECT_OLUWAPELUMI_22CH031996
